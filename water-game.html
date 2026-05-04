@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Water Transportation Game</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #aee7ff;
+        margin: 0;
+    }
+
+    h1 {
+        margin: 10px;
+    }
+
+    .section {
+        padding: 15px;
+    }
+
+    #top {
+        background: #d4f1ff;
+    }
+
+    #middle {
+        background: #ffffff;
+    }
+
+    #bottom {
+        background: #d4f1ff;
+    }
+
+    .choices button {
+        font-size: 20px;
+        padding: 15px 25px;
+        margin: 10px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        background-color: #4cafef;
+        color: white;
+    }
+
+    .choices button:hover {
+        background-color: #2196f3;
+    }
+
+    img {
+        width: 120px;
+        margin: 5px;
+    }
+
+    #question-img {
+        width: 150px;
+    }
+
+    #score {
+        font-size: 22px;
+        margin: 10px;
+    }
+
+    #message {
+        font-size: 24px;
+        font-weight: bold;
+        height: 30px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>?? Water Transportation Game</h1>
+<div id="score">Score: 0</div>
+
+<!-- TOP -->
+<div id="top" class="section">
+    <div>
+        <img src="https://img.icons8.com/color/96/boat.png"><br>boat
+        <img src="https://img.icons8.com/color/96/cargo-ship.png"><br>ship
+        <img src="https://img.icons8.com/color/96/submarine.png"><br>submarine
+        <img src="https://img.icons8.com/color/96/speedboat.png"><br>speedboat
+        <img src="https://img.icons8.com/color/96/canoe.png"><br>canoe
+    </div>
+</div>
+
+<!-- MIDDLE -->
+<div id="middle" class="section">
+    <div class="choices" id="choices"></div>
+</div>
+
+<!-- BOTTOM -->
+<div id="bottom" class="section">
+    <h2>This is a _______.</h2>
+    <img id="question-img" src="">
+    <div id="message"></div>
+</div>
+
+<!-- Sounds -->
+<audio id="correctSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+<audio id="wrongSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+<script>
+const items = [
+    {name: "boat", img: "https://img.icons8.com/color/96/boat.png"},
+    {name: "ship", img: "https://img.icons8.com/color/96/cargo-ship.png"},
+    {name: "submarine", img: "https://img.icons8.com/color/96/submarine.png"},
+    {name: "speedboat", img: "https://img.icons8.com/color/96/speedboat.png"},
+    {name: "canoe", img: "https://img.icons8.com/color/96/canoe.png"}
+];
+
+let score = 0;
+let currentAnswer = "";
+
+function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+}
+
+function newQuestion() {
+    document.getElementById("message").innerText = "";
+
+    let correct = items[Math.floor(Math.random() * items.length)];
+    currentAnswer = correct.name;
+
+    document.getElementById("question-img").src = correct.img;
+
+    let options = [correct.name];
+
+    while (options.length < 3) {
+        let random = items[Math.floor(Math.random() * items.length)].name;
+        if (!options.includes(random)) options.push(random);
+    }
+
+    options = shuffle(options);
+
+    let choicesDiv = document.getElementById("choices");
+    choicesDiv.innerHTML = "";
+
+    options.forEach(option => {
+        let btn = document.createElement("button");
+        btn.innerText = option;
+        btn.onclick = () => checkAnswer(option);
+        choicesDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected) {
+    let message = document.getElementById("message");
+
+    if (selected === currentAnswer) {
+        score += 2;
+        message.innerText = "Correct! ??";
+        document.getElementById("correctSound").play();
+    } else {
+        score -= 1;
+        message.innerText = "Try again!";
+        document.getElementById("wrongSound").play();
+    }
+
+    document.getElementById("score").innerText = "Score: " + score;
+
+    setTimeout(newQuestion, 1200);
+}
+
+newQuestion();
+</script>
+
+</body>
+</html>

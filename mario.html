@@ -1,0 +1,26 @@
+// Add to your 'create' function
+this.victoryText = this.add.text(600, 300, '', { 
+    fontSize: '64px', 
+    fill: '#fff', 
+    backgroundColor: '#000' 
+}).setOrigin(0.5).setVisible(false);
+
+// Update your timer loop inside 'create'
+this.time.addEvent({ delay: 1000, callback: () => {
+    timer--;
+    this.timerText.setText(timer);
+    if(timer <= 0) {
+        this.physics.pause();
+        showVictory(this);
+    }
+}, loop: true });
+
+function showVictory(scene) {
+    let message = "";
+    if (team1Score > team2Score) message = "TEAM 1 WINS!";
+    else if (team2Score > team1Score) message = "TEAM 2 WINS!";
+    else message = "IT'S A TIE!";
+    
+    scene.victoryText.setText(message);
+    scene.victoryText.setVisible(true);
+}

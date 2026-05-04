@@ -1,0 +1,45 @@
+let team1Target = 'red'; // Initial target
+let team2Target = 'red';
+function handleCatch(item, team) {
+    let currentTarget = (team === 'team1') ? team1Target : team2Target;
+
+    if (item.color === currentTarget) {
+        // CORRECT CATCH
+        if(team === 'team1') {
+            team1Score++;
+            team1Target = getRandomColor(); // Pick a new color
+            this.t1Text.setText('Target: ' + team1Target.toUpperCase());
+        } else {
+            team2Score++;
+            team2Target = getRandomColor();
+            this.t2Text.setText('Target: ' + team2Target.toUpperCase());
+        }
+    } else {
+        // WRONG CATCH - Trigger Freeze
+        triggerFreeze(this, team);
+    }
+    item.destroy(); // Remove the item
+}
+
+function getRandomColor() {
+    const colors = ['orange', 'red', 'yellow', 'green', 'blue', 'black', 'white', 'brown', 'pink', 'purple'];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function triggerFreeze(scene, team) {
+    if(team === 'team1') {
+        team1Frozen = true;
+        scene.p1.setTint(0xff0000); // Turn chimney red to show frozen
+        setTimeout(() => { 
+            team1Frozen = false; 
+            scene.p1.clearTint(); 
+        }, 3000);
+    } else {
+        team2Frozen = true;
+        scene.p2.setTint(0xff0000);
+        setTimeout(() => { 
+            team2Frozen = false; 
+            scene.p2.clearTint(); 
+        }, 3000);
+    }
+}
